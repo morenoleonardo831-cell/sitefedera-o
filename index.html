@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liga Clubs FC 26</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginOverlay" class="login-overlay" hidden>
+    <form id="loginForm" class="login-card">
+      <h2>Acesso ao Campeonato</h2>
+      <p>Entre com login e senha para continuar.</p>
+      <div class="campo">
+        <label for="loginUsuario">Login</label>
+        <input id="loginUsuario" type="text" autocomplete="username" required>
+      </div>
+      <div class="campo">
+        <label for="loginSenha">Senha</label>
+        <input id="loginSenha" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit">Entrar</button>
+      <p id="loginErro" class="login-erro" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <header class="topo">
+    <div class="logo-liga-wrap">
+      <img id="ligaLogoPreview" class="logo-liga" src="" alt="Logo da liga">
+      <div>
+        <h1>Liga Clubs FC 26</h1>
+      </div>
+    </div>
+    <div class="janela-transferencias">
+      <strong>Janela de contratacoes:</strong>
+      <span id="statusTransferencias">Nao definida</span>
+      <small id="timerTransferenciasTopo" class="timer-transferencias">Timer: --</small>
+    </div>
+  </header>
+
+  <nav class="abas">
+    <button class="aba ativa" data-aba="visao">Visao Geral</button>
+    <button class="aba" data-aba="times">Times e Jogadores</button>
+    <button class="aba" data-aba="brasileirao">Brasileirao</button>
+    <button class="aba" data-aba="copa">Copa do Brasil</button>
+    <button class="aba" data-aba="libertadores">Libertadores</button>
+    <button class="aba" data-aba="titulos">Titulos</button>
+    <button class="aba" data-aba="config">Configuracoes</button>
+  </nav>
+
+  <main>
+    <section class="painel ativo" id="visao">
+      <h2>Resumo da Federacao</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Total de Times</h3>
+          <p id="totalTimes">0</p>
+        </article>
+        <article class="card">
+          <h3>Total de Jogadores</h3>
+          <p id="totalJogadores">0</p>
+        </article>
+        <article class="card">
+          <h3>Periodo da Janela</h3>
+          <p id="dataAberturaResumo">Nao definida</p>
+        </article>
+        <article class="card">
+          <h3>Status da Janela</h3>
+          <p id="statusJanelaResumo">Nao definida</p>
+        </article>
+        <article class="card">
+          <h3>Timer da Janela</h3>
+          <p id="timerJanelaResumo">--</p>
+        </article>
+      </div>
+      <p class="hint">Gerencie os times e depois monte os campeonatos nas abas Brasileirao, Copa do Brasil e Libertadores.</p>
+      <div class="duas-colunas">
+        <div class="form-bloco">
+          <h3>Times Cadastrados</h3>
+          <div id="visaoListaTimes"></div>
+        </div>
+        <div class="form-bloco">
+          <h3>Competicoes Cadastradas</h3>
+          <div id="visaoListaCompeticoes"></div>
+        </div>
+      </div>
+      <div class="form-bloco">
+        <h3>Temporada e Artilharia</h3>
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="seasonLabelInput">Nome da temporada atual</label>
+            <input id="seasonLabelInput" type="text" placeholder="Ex.: Temporada 1">
+          </div>
+        </div>
+        <div class="acoes-linha">
+          <button id="btnEncerrarTemporada" type="button">Encerrar e Iniciar Nova Temporada</button>
+        </div>
+        <h4>Artilheiros da temporada atual</h4>
+        <div id="visaoArtilheiros"></div>
+        <h4>Historico de temporadas</h4>
+        <div id="visaoHistoricoTemporadas"></div>
+      </div>
+    </section>
+
+    <section class="painel" id="times">
+      <h2>Cadastrar Times</h2>
+      <form id="formTime" class="form-bloco">
+        <div class="campo">
+          <label for="nomeTime">Nome do time</label>
+          <input id="nomeTime" type="text" required placeholder="Ex.: Atletico Pro Clubs">
+        </div>
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="siglaTime">Sigla</label>
+            <input id="siglaTime" type="text" maxlength="5" placeholder="Ex.: APC">
+          </div>
+          <div class="campo">
+            <label for="tecnicoTime">Tecnico</label>
+            <input id="tecnicoTime" type="text" placeholder="Nome do tecnico">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="estadioTime">Estadio</label>
+          <input id="estadioTime" type="text" placeholder="Nome do estadio">
+        </div>
+        <div class="campo">
+          <label for="logoTime">Logo do time</label>
+          <input id="logoTime" type="file" accept="image/*">
+        </div>
+        <button type="submit">Cadastrar Time</button>
+      </form>
+
+      <h2>Times Cadastrados</h2>
+      <div id="listaTimes" class="lista-times"></div>
+    </section>
+
+    <section class="painel" id="brasileirao">
+      <div class="comp-head">
+        <img id="brLogoPreview" class="logo-comp" src="" alt="Logo do Brasileirao">
+        <h2>Campeonato Brasileirao (Pontos Corridos)</h2>
+      </div>
+      <div class="form-bloco">
+        <div class="campo">
+          <label for="brLogoInput">Logo do Brasileirao</label>
+          <input id="brLogoInput" type="file" accept="image/*">
+        </div>
+        <p class="hint">Formato fixo: jogo unico, 10 times, 9 rodadas (todos contra todos).</p>
+        <div class="acoes-linha">
+          <button id="btnBrGerar" type="button">Gerar Partidas Aleatorias</button>
+        </div>
+      </div>
+
+      <div class="form-bloco">
+        <h3>Adicionar Partida Manualmente</h3>
+        <form id="formBrManual">
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="brHome">Mandante</label>
+              <select id="brHome" required></select>
+            </div>
+            <div class="campo">
+              <label for="brAway">Visitante</label>
+              <select id="brAway" required></select>
+            </div>
+            <div class="campo">
+              <label for="brRound">Rodada</label>
+              <input id="brRound" type="number" min="1" max="9" value="1" required>
+            </div>
+            <div class="campo">
+              <label for="brDate">Data (opcional)</label>
+              <input id="brDate" type="date">
+            </div>
+          </div>
+          <button type="submit">Adicionar Partida</button>
+        </form>
+      </div>
+
+      <div class="duas-colunas">
+        <div class="form-bloco">
+          <h3>Classificacao</h3>
+          <div id="brTabela"></div>
+        </div>
+        <div class="form-bloco">
+          <h3>Partidas</h3>
+          <div id="brPartidas"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="painel" id="copa">
+      <div class="comp-head">
+        <img id="copaLogoPreview" class="logo-comp" src="" alt="Logo da Copa do Brasil">
+        <h2>Copa do Brasil</h2>
+      </div>
+      <div class="form-bloco">
+        <div class="campo">
+          <label for="copaLogoInput">Logo da Copa do Brasil</label>
+          <input id="copaLogoInput" type="file" accept="image/*">
+        </div>
+        <p class="hint">Formato: 4 primeiros do Brasileirao disputam semifinal, e os vencedores jogam a final.</p>
+        <div class="acoes-linha">
+          <button id="btnCopaGerarTop4" type="button">Gerar Semifinal pelo Top 4 do Brasileirao</button>
+        </div>
+      </div>
+
+      <div class="form-bloco">
+        <h3>Definir Semifinais Manualmente</h3>
+        <form id="formCopaManual">
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="copaS1A">Semifinal 1 - Time A</label>
+              <select id="copaS1A" required></select>
+            </div>
+            <div class="campo">
+              <label for="copaS1B">Semifinal 1 - Time B</label>
+              <select id="copaS1B" required></select>
+            </div>
+            <div class="campo">
+              <label for="copaS2A">Semifinal 2 - Time A</label>
+              <select id="copaS2A" required></select>
+            </div>
+            <div class="campo">
+              <label for="copaS2B">Semifinal 2 - Time B</label>
+              <select id="copaS2B" required></select>
+            </div>
+          </div>
+          <button type="submit">Salvar Semifinais Manuais</button>
+        </form>
+      </div>
+
+      <div class="form-bloco">
+        <h3>Mata-mata</h3>
+        <div id="copaKnockout"></div>
+      </div>
+    </section>
+
+    <section class="painel" id="libertadores">
+      <div class="comp-head">
+        <img id="libLogoPreview" class="logo-comp" src="" alt="Logo da Libertadores">
+        <h2>Libertadores</h2>
+      </div>
+      <div class="form-bloco">
+        <div class="campo">
+          <label for="libLogoInput">Logo da Libertadores</label>
+          <input id="libLogoInput" type="file" accept="image/*">
+        </div>
+        <h3>Configuracao do Torneio</h3>
+        <form id="formLibConfig">
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="libGroupCount">Quantidade de grupos</label>
+              <input id="libGroupCount" type="number" min="2" value="2" required>
+            </div>
+            <div class="campo">
+              <label for="libTeamsPerGroup">Times por grupo</label>
+              <input id="libTeamsPerGroup" type="number" min="2" value="5" required>
+            </div>
+            <div class="campo">
+              <label for="libGroupRounds">Turnos na fase de grupos</label>
+              <select id="libGroupRounds">
+                <option value="1" selected>1 turno</option>
+                <option value="2">2 turnos</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="libQualifiers">Classificados por grupo</label>
+              <input id="libQualifiers" type="number" min="1" value="2" required>
+            </div>
+          </div>
+          <div class="acoes-linha">
+            <button type="submit">Salvar Configuracao</button>
+            <button id="btnLibGerarAuto" type="button">Gerar Grupos Aleatoriamente</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="form-bloco">
+        <h3>Ajuste Manual de Grupos</h3>
+        <form id="formLibAssign">
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="libAssignTeam">Time</label>
+              <select id="libAssignTeam"></select>
+            </div>
+            <div class="campo">
+              <label for="libAssignGroup">Grupo</label>
+              <select id="libAssignGroup"></select>
+            </div>
+          </div>
+          <button type="submit">Adicionar Time ao Grupo</button>
+        </form>
+      </div>
+
+      <div class="form-bloco">
+        <h3>Grupos</h3>
+        <div id="libGroups"></div>
+      </div>
+
+      <div class="form-bloco">
+        <h3>Partidas da Fase de Grupos</h3>
+        <div id="libMatches"></div>
+      </div>
+
+      <div class="form-bloco">
+        <div class="acoes-linha">
+          <button id="btnLibGerarMataMata" type="button">Gerar Mata-mata</button>
+        </div>
+        <h3>Mata-mata</h3>
+        <div id="libKnockout"></div>
+      </div>
+    </section>
+
+    <section class="painel" id="titulos">
+      <h2>Historico de Titulos</h2>
+
+      <div class="duas-colunas">
+        <div class="form-bloco">
+          <h3>Campeoes Brasileiros</h3>
+          <form id="formTituloBr" class="titulo-form">
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="tituloBrTeam">Time</label>
+                <select id="tituloBrTeam" required></select>
+              </div>
+              <div class="campo">
+                <label for="tituloBrSeason">Temporada</label>
+                <input id="tituloBrSeason" type="text" placeholder="Ex.: 2026" required>
+              </div>
+            </div>
+            <div class="acoes-linha">
+              <button type="submit">Registrar</button>
+              <button id="btnTituloBrAtual" type="button">Registrar Campeao Atual</button>
+            </div>
+          </form>
+          <div id="listaTituloBr"></div>
+        </div>
+
+        <div class="form-bloco">
+          <h3>Campeoes da Copa do Brasil</h3>
+          <form id="formTituloCopa" class="titulo-form">
+            <div class="linha-campos">
+              <div class="campo">
+                <label for="tituloCopaTeam">Time</label>
+                <select id="tituloCopaTeam" required></select>
+              </div>
+              <div class="campo">
+                <label for="tituloCopaSeason">Temporada</label>
+                <input id="tituloCopaSeason" type="text" placeholder="Ex.: 2026" required>
+              </div>
+            </div>
+            <div class="acoes-linha">
+              <button type="submit">Registrar</button>
+              <button id="btnTituloCopaAtual" type="button">Registrar Campeao Atual</button>
+            </div>
+          </form>
+          <div id="listaTituloCopa"></div>
+        </div>
+      </div>
+
+      <div class="form-bloco">
+        <h3>Campeoes da Libertadores</h3>
+        <form id="formTituloLib" class="titulo-form">
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="tituloLibTeam">Time</label>
+              <select id="tituloLibTeam" required></select>
+            </div>
+            <div class="campo">
+              <label for="tituloLibSeason">Temporada</label>
+              <input id="tituloLibSeason" type="text" placeholder="Ex.: 2026" required>
+            </div>
+          </div>
+          <div class="acoes-linha">
+            <button type="submit">Registrar</button>
+            <button id="btnTituloLibAtual" type="button">Registrar Campeao Atual</button>
+          </div>
+        </form>
+        <div id="listaTituloLib"></div>
+      </div>
+    </section>
+
+    <section class="painel" id="config">
+      <h2>Configuracoes da Liga</h2>
+      <form id="formLiga" class="form-bloco">
+        <div class="campo">
+          <label for="nomeLiga">Nome da liga</label>
+          <input id="nomeLiga" type="text" placeholder="Liga Clubs FC 26">
+        </div>
+        <div class="campo">
+          <label for="logoLiga">Logo da liga</label>
+          <input id="logoLiga" type="file" accept="image/*">
+        </div>
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="dataTransferenciasInicio">Inicio da janela de contratacoes</label>
+            <input id="dataTransferenciasInicio" type="date">
+          </div>
+          <div class="campo">
+            <label for="dataTransferenciasFim">Fim da janela de contratacoes</label>
+            <input id="dataTransferenciasFim" type="date">
+          </div>
+        </div>
+        <div class="acoes-linha">
+          <button type="submit">Salvar Configuracoes</button>
+          <button id="btnResetCompeticoes" class="btn-del" type="button">Resetar Competicoes</button>
+        </div>
+        <p class="hint">Esse reset apaga somente os dados de Brasileirao, Copa do Brasil e Libertadores.</p>
+      </form>
+
+      <div class="form-bloco">
+        <h3>Backup dos Dados</h3>
+        <div class="acoes-linha">
+          <button id="btnExportarBackup" type="button">Exportar Backup (.json)</button>
+          <button id="btnImportarBackup" type="button">Importar Backup</button>
+          <input id="inputImportarBackup" type="file" accept="application/json" hidden>
+        </div>
+        <p class="hint">Use o backup para nao perder dados em troca de navegador, limpeza de cache ou formatacao.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
